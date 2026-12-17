@@ -1,8 +1,8 @@
 # Crispy Mole-Bean Quesadilla — Midnight Pantry Rescue
 
-![Python](https://img.shields.io/badge/python-3.13-blue)
-![Entry](https://img.shields.io/badge/entry-943%20characters-green)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+[![make.fun · u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
+[![rank](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/Muspinku/makefun-midnight-pantry-dec17/rank.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/leaderboard)
+[![reward](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/Muspinku/makefun-midnight-pantry-dec17/reward.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
 
 Entry for the make.fun bounty
 [Midnight Pantry Rescue Recipe Cards](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9):
