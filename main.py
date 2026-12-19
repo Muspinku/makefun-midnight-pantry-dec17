@@ -1,55 +1,47 @@
-"""Midnight Pantry Rescue Recipe Cards entry.
+#!/usr/bin/env python3
+"""Spam-Pineapple Midnight Fried Rice — pantry rescue card.
 
-Writes one recipe card (943 characters) to /output/entry.txt.
-The card was chosen from an 8-concept tournament: the field was saturated
-with chilli-peanut noodles, while a crispy black-bean quesadilla with a
-cocoa-cumin "mole" twist was almost untouched, needs zero fresh food,
-and gives a tired cook exact ratios, timings and one real pro tip.
+Nine minutes, one pan, zero fresh food: a cold microwave rice pouch,
+tinned Spam and tinned pineapple become a glossy sweet-salty fry.
+The card below is the whole entry; this runner checks it against the
+1-1000 character gate and writes it to the output folder.
 """
 
 import os
+import sys
+from pathlib import Path
 
-ENTRY = """CRISPY MOLE-BEAN QUESADILLA — 9 min, 1 pan, no fresh food
-Serves 1. Ratio beans:corn:cheese = 130:53:57.
-Need: 1 large flour tortilla (62 g); 130 g tinned black beans, drained, rinsed; 53 g tinned sweetcorn, drained; 57 g grated cheddar/Jack; 2 g cumin; 1 g smoked paprika; 0.6 g cocoa; 0.7 g garlic powder; 1 g salt; 7 ml oil; 4 ml hot sauce.
-1. Fork-mash a third of the beans; stir in the rest, corn, spices, cocoa, salt. Cocoa is the trick: beans taste mole-deep, never sweet.
-2. Heat oil on medium 1 minute. Lay in tortilla; on one half: half the cheese, bean mix, remaining cheese. Fold, press gently.
-3. Cook 2.5 minutes till deep golden and crisp; flip, 2 minutes more, till filling is hot. Cheese both sides glues it shut.
-4. Rest 60 seconds — filling is lava — cut 4 wedges, drizzle hot sauce.
-Pro tip: pat beans and corn dry 1 minute first; wet filling steams it soggy; dry crisps it.
-Swap: any tinned bean; thawed frozen corn works."""
-
-
-def validate(text):
-    """Check the card against the brief (600-950 chars, hard cap 1000)."""
-    assert text.strip(), "entry must not be blank"
-    assert 600 <= len(text) <= 950, f"brief wants 600-950 chars, got {len(text)}"
-    assert len(text) <= 1000, "hard gate cap is 1000 characters"
-    for marker in ("Ratio", "Need:", "1.", "2.", "3.", "4.", "Pro tip:"):
-        assert marker in text, f"missing card section: {marker}"
-    lines = [line for line in text.splitlines() if line.strip()]
-    assert len(lines) >= 8, "card must be laid out across several lines"
-    # The exact ratio and the odd, precise quantities are the point of the
-    # card: guard them so a later edit cannot silently round them away.
-    for quantity in ("130:53:57", "62 g", "0.6 g cocoa", "2.5 minutes",
-                     "60 seconds", "7 ml oil", "4 ml hot sauce"):
-        assert quantity in text, f"missing exact quantity: {quantity}"
-    assert "TODO" not in text and "lorem" not in text.lower()
-    return text
+CARD = """SPAM-PINEAPPLE MIDNIGHT FRIED RICE — 9 min, 1 pan, no fresh food
+Serves 1. Ratio rice:Spam:pineapple = 184:57:43.
+Need: 184 g microwave rice pouch, unheated; 57 g Spam, 1 cm cubes; 43 g tinned pineapple, drained, 9 ml juice saved; 11 ml soy sauce; 6 ml oil; 1.2 g garlic powder; 0.8 g chilli flakes; 2 g sugar.
+1. Fry Spam in oil, medium-high, 3 minutes till edges crisp; do not stir for 90 seconds — contact makes the crust.
+2. Add pineapple; fry 90 seconds till golden spots appear and its sugars catch.
+3. Crumble in cold rice from the pouch; press flat, leave 60 seconds, then toss, breaking every clump.
+4. Soy, saved pineapple juice, sugar, garlic, chilli over the top; toss 45 seconds till glossy. Eat from the pan.
+Pro tip: cold pouch rice is the rescue — hot rice steams into clumps, cold grains fry separate; pineapple juice plus sugar lacquers Spam like char siu.
+Swap: tinned ham or corned beef; tinned peaches if pineapple is gone."""
 
 
-def main():
-    card = validate(ENTRY)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = os.path.join("output", "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(card + "\n")
-    print(f"wrote {path}: {len(card)} characters")
+def check(card: str) -> None:
+    if not 600 <= len(card) <= 950:
+        raise SystemExit(f"card is {len(card)} chars, outside the 600-950 brief")
+    for needed in ("184:57:43", "Pro tip:", "Swap:"):
+        if needed not in card:
+            raise SystemExit(f"card is missing {needed!r}")
+    steps = [line for line in card.splitlines() if line[:2] in {"1.", "2.", "3.", "4."}]
+    if len(steps) != 4:
+        raise SystemExit(f"card has {len(steps)} numbered steps, expected 4")
+
+
+def main() -> int:
+    check(CARD)
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(CARD + "\n", encoding="utf-8")
+    print(f"wrote {target} ({len(CARD)} chars)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
